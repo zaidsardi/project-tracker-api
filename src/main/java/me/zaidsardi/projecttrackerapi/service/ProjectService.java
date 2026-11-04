@@ -48,6 +48,8 @@ public class ProjectService {
     }
 
     public void deleteProject(int id) {
+         if (!projectRepository.existsById(id))
+             throw new ResourceNotFoundException("project not found");
          projectRepository.deleteById(id);
     }
 
