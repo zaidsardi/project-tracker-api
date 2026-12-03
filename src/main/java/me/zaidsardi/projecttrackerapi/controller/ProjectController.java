@@ -1,5 +1,6 @@
 package me.zaidsardi.projecttrackerapi.controller;
 
+import jakarta.validation.Valid;
 import me.zaidsardi.projecttrackerapi.dto.ProjectRequestDTO;
 import me.zaidsardi.projecttrackerapi.dto.ProjectResponseDTO;
 import me.zaidsardi.projecttrackerapi.model.Project;
@@ -32,7 +33,7 @@ public class ProjectController {
     }
 
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
-    public ProjectResponseDTO addProject(@RequestBody ProjectRequestDTO requestDTO){
+    public ProjectResponseDTO addProject(@RequestBody @Valid ProjectRequestDTO requestDTO){
         return service.addProject(requestDTO);
     }
 
