@@ -6,11 +6,12 @@ import me.zaidsardi.projecttrackerapi.dto.ProjectResponseDTO;
 import me.zaidsardi.projecttrackerapi.model.Project;
 import me.zaidsardi.projecttrackerapi.service.ProjectService;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@RestController@RequestMapping("/api/v1/projects")
+@RestController@RequestMapping("/api/v1/projects") @Validated
 public class ProjectController {
     private final ProjectService service;
     public ProjectController(ProjectService service) {
@@ -33,12 +34,12 @@ public class ProjectController {
     }
 
     @PostMapping @ResponseStatus(HttpStatus.CREATED)
-    public ProjectResponseDTO addProject(@RequestBody @Valid ProjectRequestDTO requestDTO){
+    public ProjectResponseDTO addProject(@Valid @RequestBody ProjectRequestDTO requestDTO){
         return service.addProject(requestDTO);
     }
 
     @PutMapping("/{id}")
-    public ProjectResponseDTO updateProject(@PathVariable int id,@RequestBody ProjectRequestDTO requestDTO){
+    public ProjectResponseDTO updateProject(@PathVariable int id,@Valid @RequestBody ProjectRequestDTO requestDTO){
         return service.updateProject(id, requestDTO);
     }
 
