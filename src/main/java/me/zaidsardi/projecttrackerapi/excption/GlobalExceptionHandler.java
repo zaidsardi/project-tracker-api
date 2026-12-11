@@ -1,6 +1,7 @@
 package me.zaidsardi.projecttrackerapi.excption;
 
 import jakarta.validation.ConstraintViolationException;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -12,7 +13,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
 import java.time.LocalDateTime;
 import java.util.stream.Collectors;
 
-@RestControllerAdvice
+@RestControllerAdvice @Slf4j
 public class GlobalExceptionHandler {
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleResourceNotFoundException( ResourceNotFoundException e){
@@ -22,6 +23,7 @@ public class GlobalExceptionHandler {
                 e.getMessage(),
                 LocalDateTime.now()
         );
+        log.warn("Resource Not Found: {}",e.getMessage());
         return new ResponseEntity<>(errorResponse,HttpStatus.NOT_FOUND);
     }
 
@@ -32,12 +34,13 @@ public class GlobalExceptionHandler {
                 : "valid type";
         String message = String.format("Parameter '%s' must be of type %s, but received '%s'",
                 e.getName(), expectedType, e.getValue());
-
+        log.warn("Argument Type Mismatch: {}",e.getMessage());
         return buildBadRequest(message);
     }
 
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadableMessage(HttpMessageNotReadableException e) {
+        log.warn("Unreadable Message: {}",e.getMessage());
         return buildBadRequest("Malformed JSON request or invalid data format");
     }
 
@@ -46,6 +49,7 @@ public class GlobalExceptionHandler {
         String message = e.getBindingResult().getFieldErrors().stream()
                 .map(err -> err.getField() + ": " + err.getDefaultMessage())
                 .collect(Collectors.joining(", "));
+        log.warn("Argument not Valid: {}",e.getMessage());
         return buildBadRequest(message);
     }
 
@@ -58,7 +62,7 @@ public class GlobalExceptionHandler {
                     return field + ": " + v.getMessage();
                 })
                 .collect(Collectors.joining(", "));
-
+        log.warn("Constraint Violation: {}",e.getMessage());
         return buildBadRequest(message);
     }
 
@@ -68,6 +72,7 @@ public class GlobalExceptionHandler {
                 HttpStatus.INTERNAL_SERVER_ERROR.getReasonPhrase(),
                 "An unexpected error occurred. Please try again later.",
                 LocalDateTime.now());
+        log.error("Unhandled server exception occurred: ", e);
         return new ResponseEntity<>(errorResponse,HttpStatus.INTERNAL_SERVER_ERROR);
     }
 
