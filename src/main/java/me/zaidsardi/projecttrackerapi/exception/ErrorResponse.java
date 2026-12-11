@@ -1,4 +1,4 @@
-package me.zaidsardi.projecttrackerapi.excption;
+package me.zaidsardi.projecttrackerapi.exception;
 
 import java.time.LocalDateTime;
 

@@ -1,4 +1,4 @@
-package me.zaidsardi.projecttrackerapi.excption;
+package me.zaidsardi.projecttrackerapi.exception;
 
 import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
